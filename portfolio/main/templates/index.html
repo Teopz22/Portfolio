@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+{% load static %}py
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% for info in Info %}{{ info.name }}{% endfor %} — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    {% for info in Info %}{{ info.name|slice:":1" }}{% endfor %}.DEV
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">HIRE ME</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#education" onclick="closeMenu()">Education</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="grid-bg"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      {% for info in Info %}{{ info.title }}{% endfor %}
+    </div>
+    <h1 class="hero-title">
+      {% for info in Info %}
+        {{ info.name }}
+        <span>Developer</span>
+      {% endfor %}
+    </h1>
+    <p class="hero-sub">
+      {% for info in Info %}{{ info.bio }}{% endfor %}
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#about" class="btn-ghost">About Me</a>
+    </div>
+    <div class="hero-socials">
+      {% for c in contacts %}
+      <a href="{{ c.github }}" target="_blank" class="social-icon" title="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <a href="mailto:{{ c.email }}" class="social-icon" title="Email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+      <a href="{{ c.facebook }}" target="_blank" class="social-icon" title="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="robot-container">
+      <div class="robot-glow"></div>
+
+      <!-- SVG ROBOT -->
+      <svg class="robot-svg" viewBox="0 0 400 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Platform rings -->
+        <ellipse cx="200" cy="430" rx="130" ry="22" fill="rgba(240,192,64,0.12)" stroke="rgba(240,192,64,0.3)" stroke-width="1"/>
+        <ellipse cx="200" cy="430" rx="90" ry="14" fill="rgba(240,192,64,0.08)" stroke="rgba(240,192,64,0.2)" stroke-width="1"/>
+        <ellipse cx="200" cy="430" rx="50" ry="7" fill="rgba(240,192,64,0.15)"/>
+
+        <!-- Legs -->
+        <rect x="155" y="360" width="30" height="65" rx="12" fill="#1a2535" stroke="#2d4060" stroke-width="1.5"/>
+        <rect x="215" y="360" width="30" height="65" rx="12" fill="#1a2535" stroke="#2d4060" stroke-width="1.5"/>
+        <!-- Feet -->
+        <rect x="148" y="408" width="44" height="18" rx="9" fill="#243040" stroke="#2d4060" stroke-width="1.5"/>
+        <rect x="208" y="408" width="44" height="18" rx="9" fill="#243040" stroke="#2d4060" stroke-width="1.5"/>
+        <!-- Knee joints -->
+        <circle cx="170" cy="370" r="6" fill="#243040" stroke="#f0c040" stroke-width="1.5"/>
+        <circle cx="230" cy="370" r="6" fill="#243040" stroke="#f0c040" stroke-width="1.5"/>
+
+        <!-- Body -->
+        <rect x="120" y="220" width="160" height="155" rx="24" fill="#1a2535" stroke="#2d4060" stroke-width="2"/>
+
+        <!-- Chest panel -->
+        <rect x="148" y="248" width="104" height="70" rx="12" fill="#0d1520" stroke="#243040" stroke-width="1.5"/>
+        <!-- Energy core -->
+        <circle cx="200" cy="280" r="22" fill="none" stroke="rgba(0,229,255,0.2)" stroke-width="8"/>
+        <circle cx="200" cy="280" r="14" fill="rgba(0,229,255,0.08)" stroke="rgba(0,229,255,0.4)" stroke-width="2"/>
+        <circle cx="200" cy="280" r="6" fill="#00e5ff">
+          <animate attributeName="r" values="6;8;6" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;0.6;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Chest lines -->
+        <line x1="158" y1="334" x2="242" y2="334" stroke="#2d4060" stroke-width="1"/>
+        <line x1="158" y1="344" x2="220" y2="344" stroke="#2d4060" stroke-width="1"/>
+        <!-- Status dots -->
+        <circle cx="165" cy="356" r="4" fill="#f0c040">
+          <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="178" cy="356" r="4" fill="#00e5ff">
+          <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" begin="0.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="191" cy="356" r="4" fill="#f0c040">
+          <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" begin="1s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Shoulder joints -->
+        <circle cx="118" cy="248" r="16" fill="#243040" stroke="#2d4060" stroke-width="2"/>
+        <circle cx="118" cy="248" r="8" fill="#1a2535" stroke="#f0c040" stroke-width="1.5"/>
+        <circle cx="282" cy="248" r="16" fill="#243040" stroke="#2d4060" stroke-width="2"/>
+        <circle cx="282" cy="248" r="8" fill="#1a2535" stroke="#f0c040" stroke-width="1.5"/>
+
+        <!-- Left arm -->
+        <rect x="68" y="240" width="52" height="24" rx="12" fill="#1a2535" stroke="#2d4060" stroke-width="1.5" transform="rotate(-10 68 240)"/>
+        <rect x="52" y="288" width="44" height="70" rx="14" fill="#1a2535" stroke="#2d4060" stroke-width="1.5"/>
+        <rect x="48" y="352" width="52" height="22" rx="11" fill="#243040" stroke="#2d4060" stroke-width="1.5"/>
+        <circle cx="56" cy="363" r="4" fill="#f0c040" opacity="0.7"/>
+        <circle cx="68" cy="363" r="4" fill="#f0c040" opacity="0.7"/>
+        <circle cx="80" cy="363" r="4" fill="#f0c040" opacity="0.7"/>
+        <circle cx="92" cy="363" r="4" fill="#f0c040" opacity="0.7"/>
+
+        <!-- Right arm -->
+        <rect x="280" y="240" width="52" height="24" rx="12" fill="#1a2535" stroke="#2d4060" stroke-width="1.5" transform="rotate(10 280 240)"/>
+        <rect x="304" y="288" width="44" height="70" rx="14" fill="#1a2535" stroke="#2d4060" stroke-width="1.5"/>
+        <rect x="300" y="352" width="52" height="22" rx="11" fill="#243040" stroke="#2d4060" stroke-width="1.5"/>
+        <circle cx="308" cy="363" r="4" fill="#f0c040" opacity="0.7"/>
+        <circle cx="320" cy="363" r="4" fill="#f0c040" opacity="0.7"/>
+        <circle cx="332" cy="363" r="4" fill="#f0c040" opacity="0.7"/>
+        <circle cx="344" cy="363" r="4" fill="#f0c040" opacity="0.7"/>
+
+        <!-- Neck -->
+        <rect x="183" y="198" width="34" height="28" rx="8" fill="#1a2535" stroke="#2d4060" stroke-width="1.5"/>
+
+        <!-- HEAD -->
+        <rect x="122" y="90" width="156" height="120" rx="30" fill="#1a2535" stroke="#2d4060" stroke-width="2"/>
+
+        <!-- Antenna -->
+        <rect x="196" y="62" width="8" height="34" rx="4" fill="#2d4060"/>
+        <circle cx="200" cy="55" r="10" fill="#f0c040">
+          <animate attributeName="r" values="10;13;10" dur="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="fill" values="#f0c040;#ffe066;#f0c040" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="200" cy="55" r="18" fill="rgba(240,192,64,0.15)">
+          <animate attributeName="r" values="18;24;18" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Left eye -->
+        <rect x="143" y="118" width="46" height="34" rx="10" fill="#0d1520" stroke="#243040" stroke-width="1.5"/>
+        <rect x="149" y="124" width="34" height="22" rx="6" fill="rgba(0,229,255,0.1)"/>
+        <ellipse cx="162" cy="134" rx="10" ry="8" fill="#00e5ff" opacity="0.9">
+          <animate attributeName="opacity" values="0.9;0.5;0.9" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="162" cy="134" rx="5" ry="4" fill="white" opacity="0.9"/>
+        <circle cx="157" cy="131" r="2" fill="white" opacity="0.8"/>
+
+        <!-- Right eye -->
+        <rect x="211" y="118" width="46" height="34" rx="10" fill="#0d1520" stroke="#243040" stroke-width="1.5"/>
+        <rect x="217" y="124" width="34" height="22" rx="6" fill="rgba(240,192,64,0.1)"/>
+        <ellipse cx="238" cy="134" rx="10" ry="8" fill="#f0c040" opacity="0.9">
+          <animate attributeName="opacity" values="0.9;0.5;0.9" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="238" cy="134" rx="5" ry="4" fill="white" opacity="0.9"/>
+        <circle cx="233" cy="131" r="2" fill="white" opacity="0.8"/>
+
+        <!-- Mouth panel -->
+        <rect x="155" y="170" width="90" height="22" rx="8" fill="#0d1520" stroke="#243040" stroke-width="1.5"/>
+        <rect x="161" y="177" width="10" height="8" rx="3" fill="#f0c040">
+          <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="175" y="177" width="10" height="8" rx="3" fill="#00e5ff">
+          <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" begin="0.2s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="189" y="177" width="10" height="8" rx="3" fill="#f0c040">
+          <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" begin="0.4s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="203" y="177" width="10" height="8" rx="3" fill="#00e5ff">
+          <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" begin="0.6s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="217" y="177" width="10" height="8" rx="3" fill="#f0c040">
+          <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" begin="0.8s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="231" y="177" width="10" height="8" rx="3" fill="#00e5ff">
+          <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" begin="1s" repeatCount="indefinite"/>
+        </rect>
+
+        <!-- Ear panels -->
+        <rect x="106" y="120" width="20" height="40" rx="8" fill="#243040" stroke="#2d4060" stroke-width="1.5"/>
+        <circle cx="116" cy="135" r="5" fill="#f0c040" opacity="0.6"/>
+        <circle cx="116" cy="148" r="3" fill="#00e5ff" opacity="0.6"/>
+        <rect x="274" y="120" width="20" height="40" rx="8" fill="#243040" stroke="#2d4060" stroke-width="1.5"/>
+        <circle cx="284" cy="135" r="5" fill="#f0c040" opacity="0.6"/>
+        <circle cx="284" cy="148" r="3" fill="#00e5ff" opacity="0.6"/>
+
+        <!-- Floating particles -->
+        <circle cx="80" cy="180" r="3" fill="#f0c040" opacity="0.5">
+          <animate attributeName="cy" values="180;165;180" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="320" cy="200" r="2" fill="#00e5ff" opacity="0.6">
+          <animate attributeName="cy" values="200;185;200" dur="2.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="340" cy="150" r="4" fill="#f0c040" opacity="0.3">
+          <animate attributeName="cy" values="150;135;150" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="60" cy="280" r="2.5" fill="#00e5ff" opacity="0.4">
+          <animate attributeName="cy" values="280;260;280" dur="3.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-section">
+    <div class="about-photo">
+      <div class="photo-frame">
+        {% for info in Info %}
+          {% if info.img %}
+            <img src="{{ info.img.url }}" alt="{{ info.name }}">
+          {% else %}
+            <div class="photo-frame-placeholder">👨‍💻</div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="section-label">About Me</div>
+      {% for info in Info %}
+      <div class="about-name">{{ info.name }}</div>
+      <div class="about-role">{{ info.title }}</div>
+      <p class="about-bio">{{ info.bio }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label">What I Know</div>
+  <h2 class="section-title">My Skills</h2>
+  <div class="skills-cards-grid">
+    {% for s in skills %}
+    <div class="skill-card" data-level="{{ s.level }}">
+      <div class="skill-ring-wrap">
+        <svg class="skill-ring-svg" viewBox="0 0 80 80">
+          <circle class="skill-ring-bg" cx="40" cy="40" r="32"/>
+          <circle class="skill-ring-fill" cx="40" cy="40" r="32"
+            style="stroke-dasharray: {{ s.level|floatformat:0 }} 100;"/>
+        </svg>
+        <div class="skill-ring-pct">{{ s.level }}<span>%</span></div>
+      </div>
+      <div class="skill-card-name">{{ s.skill }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section" id="education">
+  <div class="section-label">My Journey</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-timeline">
+    {% for edu in Education %}
+    <div class="edu-item">
+      <div class="edu-year">{{ edu.year }}</div>
+      <div class="edu-school">{{ edu.school }}</div>
+      <div class="edu-degree">{{ edu.degree }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">My Work</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+    {% for p in Project %}
+    <div class="project-card">
+      <div class="project-thumb">🚀</div>
+      <div class="project-body">
+        <div class="project-tools">
+          {% for tool in p.tools.split %}
+          <span class="tool-tag">{{ tool }}</span>
+          {% endfor %}
+        </div>
+        <div class="project-title">{{ p.title }}</div>
+        <p class="project-desc">{{ p.description }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-grid">
+    {% for c in contacts %}
+    <a href="mailto:{{ c.email }}" class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-text">
+        <div class="contact-label">Email</div>
+        <span class="contact-val">{{ c.email }}</span>
+      </div>
+    </a>
+    <a href="{{ c.github }}" target="_blank" class="contact-card">
+      <div class="contact-icon">🐙</div>
+      <div class="contact-text">
+        <div class="contact-label">GitHub</div>
+        <span class="contact-val">{{ c.github }}</span>
+      </div>
+    </a>
+    <a href="{{ c.facebook }}" target="_blank" class="contact-card">
+      <div class="contact-icon">📘</div>
+      <div class="contact-text">
+        <div class="contact-label">Facebook</div>
+        <span class="contact-val">{{ c.facebook }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 <span>{% for info in Info %}{{ info.name }}{% endfor %}</span>. All rights reserved.</div>
+  <div>Built with Django 🚀</div>
+</footer>
+
+<script src="{% static 'main.js' %}"></script>
+</body>
+</html>
